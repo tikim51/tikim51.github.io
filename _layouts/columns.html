@@ -1,0 +1,88 @@
+---
+layout: archive
+---
+{% assign topics = "AI|Research|Life Lessons" | split: "|" %}
+
+{% if page.column_topic %}
+  <nav aria-label="Column topics" style="display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; margin:0 0 1.7rem; font-size:.9em;">
+    <a href="{{ '/columns/' | relative_url }}">All columns</a>
+    {% for topic in topics %}
+      {% assign topic_path = topic | slugify | prepend: '/columns/' | append: '/' %}
+      {% if topic == page.column_topic %}
+        <a href="{{ topic_path | relative_url }}" aria-current="location"><strong>{{ topic }}</strong></a>
+      {% else %}
+        <a href="{{ topic_path | relative_url }}">{{ topic }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  {% assign articles = site.posts | where: "column_topic", page.column_topic %}
+  {% if page.column_index %}
+    {% assign article = articles.first %}
+    {% if article %}
+      <article class="page__content" aria-label="{{ article.title | escape }}">
+        <header>
+          <h2 style="margin-top:0; border-bottom:0; padding-bottom:0;"><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
+          <p class="page__date"><time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%B %d, %Y" }}</time></p>
+        </header>
+        {{ article.content }}
+      </article>
+    {% else %}
+      <p>No columns have been published in this topic yet.</p>
+    {% endif %}
+  {% else %}
+    {% assign article = page %}
+    <article class="page__content">
+      <p class="page__date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
+      {{ content }}
+    </article>
+  {% endif %}
+
+  {% if article and articles.size > 1 %}
+    {% assign newer = nil %}
+    {% assign older = nil %}
+    {% for entry in articles %}
+      {% if entry.url == article.url %}
+        {% unless forloop.first %}
+          {% assign newer_index = forloop.index0 | minus: 1 %}
+          {% assign newer = articles[newer_index] %}
+        {% endunless %}
+        {% unless forloop.last %}
+          {% assign older_index = forloop.index0 | plus: 1 %}
+          {% assign older = articles[older_index] %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+    <nav aria-label="Adjacent columns" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin:2rem 0;">
+      {% if newer %}<a href="{{ newer.url | relative_url }}">&larr; Newer column</a>{% endif %}
+      {% if older %}<a href="{{ older.url | relative_url }}">Older column &rarr;</a>{% endif %}
+    </nav>
+    <h2 class="archive__subtitle">More in {{ page.column_topic }}</h2>
+    <ul>
+      {% for entry in articles %}
+        {% unless entry.url == article.url %}
+          <li style="margin:.6rem 0;">
+            <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+            <small> &middot; {{ entry.date | date: "%b %d, %Y" }}</small>
+          </li>
+        {% endunless %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% else %}
+  <div style="max-width:46rem;">
+    {% for topic in topics %}
+      {% assign topic_path = topic | slugify | prepend: '/columns/' | append: '/' %}
+      {% assign articles = site.posts | where: "column_topic", topic %}
+      {% assign latest = articles.first %}
+      <section style="border-bottom:1px solid var(--global-border-color, #b8b8b8); padding:.9rem 0 1.3rem;">
+        <h2 style="margin:0; border:0; padding:0;"><a href="{{ topic_path | relative_url }}">{{ topic }}</a></h2>
+        {% if latest %}
+          <p style="margin:.6rem 0 0;"><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a> <small> &middot; {{ latest.date | date: "%b %d, %Y" }}</small></p>
+        {% else %}
+          <p style="margin:.6rem 0 0; font-size:.9em;">No columns yet.</p>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </div>
+{% endif %}
