@@ -74,11 +74,15 @@ layout: archive
     {% for topic in topics %}
       {% assign topic_path = topic | slugify | prepend: '/columns/' | append: '/' %}
       {% assign articles = site.posts | where: "column_topic", topic %}
-      {% assign latest = articles.first %}
       <section style="border-bottom:1px solid var(--global-border-color, #b8b8b8); padding:.9rem 0 1.3rem;">
         <h2 style="margin:0; border:0; padding:0;"><a href="{{ topic_path | relative_url }}">{{ topic }}</a></h2>
-        {% if latest %}
-          <p style="margin:.6rem 0 0;"><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a> <small> &middot; {{ latest.date | date: "%b %d, %Y" }}</small></p>
+        {% if articles.size > 0 %}
+          {% for entry in articles limit:3 %}
+            <p style="margin:.6rem 0 0;"><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a> <small> &middot; {{ entry.date | date: "%b %d, %Y" }}</small></p>
+          {% endfor %}
+          {% if articles.size > 3 %}
+            <p style="margin:.6rem 0 0; font-size:.9em;"><a href="{{ topic_path | relative_url }}">More in {{ topic }} &rarr;</a></p>
+          {% endif %}
         {% else %}
           <p style="margin:.6rem 0 0; font-size:.9em;">No columns yet.</p>
         {% endif %}
