@@ -15,7 +15,7 @@ That arrogance did not survive my time in the field. I began to understand what 
 
 Working in the field was fundamentally different from working at HQ. Sitting at a desk, reading reports, and fiddling with budget execution rates and performance indicators could hardly capture the dynamics of what was happening on the ground.
 
-Of course, I had read about all sorts of antics by recipient governments in reports from implementing partners, mostly project management consultants (PMCs). I had heard my fair share of bizarre stories, such as an authorized signatory suddenly disappearing just before the signing of a Record of Discussions (RoD).
+Of course, I had read about all sorts of unexpected moves by recipient governments in reports from implementing partners, mostly project management consultants (PMCs). I had heard my fair share of bizarre stories, such as an authorized signatory suddenly disappearing just before the signing of a Record of Discussions (RoD).
 
 But behind these dramatic stories were dozens of letters exchanged over how a project should be implemented, along with some painfully desperate bargaining through back channels.
 
