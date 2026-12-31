@@ -1,7 +1,7 @@
 ---
 layout: columns
 title: "Can AI Sustain Its Pace of Development?"
-date: 2026-12-30
+date: 2026-12-29
 column_topic: "AI"
 permalink: /columns/ai/can-ai-sustain-its-pace-of-development/
 author_profile: true
